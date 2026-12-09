@@ -34,7 +34,7 @@ The site updates in a minute or two. Nothing else needs doing.
 ## The share picture
 
 `share-card.png` is what email, iMessage, Slack, Facebook and LinkedIn show
-when someone pastes a link to the site. It shows the cream logo on Night
+when someone pastes a link to the site. It shows the cream logo on Deep
 Lagoon with a Sun Gold rule.
 
 You only need to touch it if the logo changes. Then, with Python and Pillow

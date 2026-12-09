@@ -19,7 +19,8 @@ WIDTH, HEIGHT = 1200, 630
 SUPERSAMPLE = 2
 
 SUN_GOLD = (227, 167, 47)
-NIGHT_LAGOON = (16, 40, 39)
+DEEP_LAGOON = (11, 91, 90)
+COCONUT_CREAM = (246, 240, 229)
 
 ROOT = Path(__file__).resolve().parent
 LOGO = ROOT / "logo-cream.png"
@@ -43,10 +44,14 @@ def load_asset(path: Path, width: int) -> Image.Image:
     return rgba.resize((width, height), Image.Resampling.LANCZOS)
 
 
-def multiply_alpha(image: Image.Image, opacity: float) -> Image.Image:
-    """Return a copy with its existing antialiasing scaled by opacity."""
-    result = image.copy()
-    alpha = result.getchannel("A").point(lambda value: round(value * opacity))
+def tint_alpha(
+    image: Image.Image,
+    color: tuple[int, int, int],
+    opacity: float,
+) -> Image.Image:
+    """Use an asset's antialiased silhouette as a translucent color field."""
+    result = Image.new("RGBA", image.size, color + (0,))
+    alpha = image.getchannel("A").point(lambda value: round(value * opacity))
     result.putalpha(alpha)
     return result
 
@@ -56,7 +61,7 @@ def build_card() -> Image.Image:
     canvas = Image.new(
         "RGBA",
         (scaled(WIDTH), scaled(HEIGHT)),
-        NIGHT_LAGOON + (255,),
+        DEEP_LAGOON + (255,),
     )
     draw = ImageDraw.Draw(canvas)
 
@@ -69,7 +74,11 @@ def build_card() -> Image.Image:
 
     # Keep the complete symbol visible. It is a quiet background field, not a
     # second competing logo or a cropped decorative pattern.
-    symbol = multiply_alpha(load_asset(SYMBOL, scaled(520)), 0.42)
+    symbol = tint_alpha(
+        load_asset(SYMBOL, scaled(520)),
+        COCONUT_CREAM,
+        0.10,
+    )
     symbol_x = scaled(650)
     symbol_y = (canvas.height - symbol.height) // 2 + scaled(14)
     canvas.alpha_composite(symbol, (symbol_x, symbol_y))
