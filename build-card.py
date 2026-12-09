@@ -96,7 +96,7 @@ def laumei_layer():
     """
     symbol-lagoon.png is a lagoon-coloured mark on transparency, so dropping it
     on a lagoon ground paints nothing. Flatten it to white and let the alpha do
-    the work — the same trick the holding page uses in CSS.
+    the work.
     """
     sym = Image.open(SRC / "symbol-lagoon.png").convert("RGBA")
     # Deliberately oversized and bled off the right edge. At a size where the
