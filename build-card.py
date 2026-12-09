@@ -1,133 +1,104 @@
-"""
-Builds share-card.png — the 1200x630 Open Graph image for lemanuia.org.
+"""Build the 1200x630 Open Graph image for lemanuia.org.
 
-Everything here is lifted from the site's own values: the lagoon ground, the
-140x140 siapo lattice, the laumei symbol, the sawtooth band, and the cream
-wordmark. No new shapes were invented and no substitute typeface is used —
-the wordmark is the logo file, so the card needs no text layer.
+The card uses only the approved Studio Kit palette and the high-resolution
+transparent PNG exports committed beside this script. It deliberately avoids
+live type and generic "Pacific" patterning, so the output needs no local fonts,
+private workspace files, or dependencies beyond Pillow.
 
-Re-run this if the logo changes:  python3 build-card.py
+Run from anywhere with:  python3 build-card.py
 """
+
+from __future__ import annotations
 
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-W, H = 1200, 630
-LAGOON = (11, 91, 90)
-NIGHT = (16, 40, 39)
-GOLD = (227, 167, 47)
-CREAM = (246, 240, 229)
 
-SS = 2          # supersample factor for the drawn patterns
-TILE = 140      # lattice tile, matching the SVG's patternUnits
-BAND_H = 34     # sawtooth band height on this canvas
-LATTICE_ALPHA = 0.13
-LAUMEI_ALPHA = 0.075
+WIDTH, HEIGHT = 1200, 630
+SUPERSAMPLE = 2
 
-# The repository this script lives in, so it runs from anywhere and for anyone.
-SRC = Path(__file__).resolve().parent
-OUT = SRC / "share-card.png"
+SUN_GOLD = (227, 167, 47)
+DEEP_LAGOON = (11, 91, 90)
+COCONUT_CREAM = (246, 240, 229)
+
+ROOT = Path(__file__).resolve().parent
+LOGO = ROOT / "logo-cream.png"
+SYMBOL = ROOT / "symbol-lagoon.png"
+OUTPUT = ROOT / "share-card.png"
 
 
-def lattice_tile():
-    """One 140x140 tile of the site's lattice, drawn at SS scale then reduced."""
-    s = TILE * SS
-    tile = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(tile)
-    k = SS
-    stroke = max(1, round(1.1 * k))
-
-    # Outer diamond, the full X, and the inner diamond.
-    d.line([(0, 70 * k), (70 * k, 0), (140 * k, 70 * k), (70 * k, 140 * k), (0, 70 * k)],
-           fill=NIGHT + (255,), width=stroke)
-    d.line([(0, 0), (140 * k, 140 * k)], fill=NIGHT + (255,), width=stroke)
-    d.line([(140 * k, 0), (0, 140 * k)], fill=NIGHT + (255,), width=stroke)
-    d.line([(45 * k, 70 * k), (70 * k, 45 * k), (95 * k, 70 * k), (70 * k, 95 * k), (45 * k, 70 * k)],
-           fill=NIGHT + (255,), width=stroke)
-
-    # Filled corner triangles.
-    for pts in (
-        [(0, 0), (26, 0), (0, 26)],
-        [(140, 0), (114, 0), (140, 26)],
-        [(0, 140), (26, 140), (0, 114)],
-        [(140, 140), (114, 140), (140, 114)],
-    ):
-        d.polygon([(x * k, y * k) for x, y in pts], fill=NIGHT + (255,))
-
-    # Centre dot and the four cardinal dots.
-    for cx, cy, r in ((70, 70, 5), (70, 8, 3), (70, 132, 3), (8, 70, 3), (132, 70, 3)):
-        d.ellipse([(cx - r) * k, (cy - r) * k, (cx + r) * k, (cy + r) * k], fill=NIGHT + (255,))
-
-    return tile.resize((TILE, TILE), Image.LANCZOS)
+def scaled(value: int) -> int:
+    """Convert a final-output coordinate to the supersampled canvas."""
+    return value * SUPERSAMPLE
 
 
-def lattice_layer():
-    tile = lattice_tile()
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    for y in range(0, H, TILE):
-        for x in range(0, W, TILE):
-            layer.alpha_composite(tile, (x, y))
-    a = layer.getchannel("A").point(lambda v: int(v * LATTICE_ALPHA))
-    layer.putalpha(a)
-    return layer
+def load_asset(path: Path, width: int) -> Image.Image:
+    """Load and resize one approved transparent PNG."""
+    if not path.is_file():
+        raise SystemExit(f"Missing approved logo asset: {path}")
+    with Image.open(path) as source:
+        source.load()
+        rgba = source.convert("RGBA")
+    height = round(rgba.height * width / rgba.width)
+    return rgba.resize((width, height), Image.Resampling.LANCZOS)
 
 
-def sawtooth_layer():
-    """The site's 60x26 edge pattern, in gold, seated on the bottom edge."""
-    s = SS
-    unit_w, unit_h = 60, 26
-    tile = Image.new("RGBA", (unit_w * s, unit_h * s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(tile)
-    for off in (0, 30):
-        d.polygon([((off + 0) * s, 26 * s), ((off + 15) * s, 2 * s), ((off + 30) * s, 26 * s)],
-                  fill=GOLD + (255,))
-    scale = BAND_H / unit_h
-    tw = max(1, round(unit_w * scale))
-    tile = tile.resize((tw, BAND_H), Image.LANCZOS)
-
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    for x in range(0, W, tw):
-        layer.alpha_composite(tile, (x, H - BAND_H))
-    return layer
+def tint_alpha(
+    image: Image.Image,
+    color: tuple[int, int, int],
+    opacity: float,
+) -> Image.Image:
+    """Use an asset's antialiased silhouette as a translucent color field."""
+    result = Image.new("RGBA", image.size, color + (0,))
+    alpha = image.getchannel("A").point(lambda value: round(value * opacity))
+    result.putalpha(alpha)
+    return result
 
 
-def laumei_layer():
-    """
-    symbol-lagoon.png is a lagoon-coloured mark on transparency, so dropping it
-    on a lagoon ground paints nothing. Flatten it to white and let the alpha do
-    the work.
-    """
-    sym = Image.open(SRC / "symbol-lagoon.png").convert("RGBA")
-    # Deliberately oversized and bled off the right edge. At a size where the
-    # whole shell fits on the canvas the monogram inside it reads as a second,
-    # larger wordmark competing with the real one; cropped, it reads as ground.
-    target_w = 880
-    ratio = target_w / sym.width
-    sym = sym.resize((target_w, round(sym.height * ratio)), Image.LANCZOS)
+def build_card() -> Image.Image:
+    """Compose at 2x, then reduce cleanly to the final social-card size."""
+    canvas = Image.new(
+        "RGBA",
+        (scaled(WIDTH), scaled(HEIGHT)),
+        DEEP_LAGOON + (255,),
+    )
+    draw = ImageDraw.Draw(canvas)
 
-    white = Image.new("RGBA", sym.size, CREAM + (0,))
-    white.putalpha(sym.getchannel("A").point(lambda v: int(v * LAUMEI_ALPHA)))
+    # One civic gold rule echoes the Studio Kit and current website hero
+    # without reintroducing the retired lattice or sawtooth motifs.
+    draw.rectangle(
+        (scaled(80), scaled(70), scaled(1120), scaled(74)),
+        fill=SUN_GOLD + (255,),
+    )
 
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    layer.alpha_composite(white, (W - round(target_w * 0.55), (H - sym.height) // 2))
-    return layer
+    # Keep the complete symbol visible. It is a quiet background field, not a
+    # second competing logo or a cropped decorative pattern.
+    symbol = tint_alpha(
+        load_asset(SYMBOL, scaled(520)),
+        COCONUT_CREAM,
+        0.10,
+    )
+    symbol_x = scaled(650)
+    symbol_y = (canvas.height - symbol.height) // 2 + scaled(14)
+    canvas.alpha_composite(symbol, (symbol_x, symbol_y))
+
+    # The approved outlined lockup carries all necessary text, leaving the
+    # build independent of whichever fonts happen to be installed.
+    logo = load_asset(LOGO, scaled(650))
+    logo_x = scaled(80)
+    logo_y = (canvas.height - logo.height) // 2 - scaled(8)
+    canvas.alpha_composite(logo, (logo_x, logo_y))
+
+    finished = canvas.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
+    return finished.convert("RGB")
 
 
-def main():
-    card = Image.new("RGBA", (W, H), LAGOON + (255,))
-    card.alpha_composite(lattice_layer())
-    card.alpha_composite(laumei_layer())
-
-    logo = Image.open(SRC / "logo-cream.png").convert("RGBA")
-    logo_w = 620
-    logo = logo.resize((logo_w, round(logo.height * logo_w / logo.width)), Image.LANCZOS)
-    # Left rail at the site's own gutter; optically centred, so a touch high.
-    card.alpha_composite(logo, (76, (H - logo.height) // 2 - 26))
-
-    card.alpha_composite(sawtooth_layer())
-    card.convert("RGB").save(OUT, "PNG", optimize=True)
-    print("wrote", OUT, card.size)
+def main() -> None:
+    card = build_card()
+    card.save(OUTPUT, "PNG", optimize=True, compress_level=9)
+    print(f"wrote {OUTPUT} ({card.width}x{card.height})")
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Manuia — Pacific Islander &amp; Indigenous youth, South King County</title>
 <meta name="description" content="Le Manuia is a Samoan-led 501(c)(3) in South King County, Washington. Volleyball clinics, tutoring, and Gagana Samoa and Siva Samoa classes for Pacific Islander and Indigenous kids. Families pay nothing.">
-<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#102827">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.png?v=swimmer" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <!--
   Share card. Two things that were wrong before and are easy to get wrong again:
 
@@ -25,14 +28,14 @@
 <meta property="og:title" content="Le Manuia">
 <meta property="og:description" content="Free volleyball, academic support, and Gagana Samoa for Pacific Islander and Indigenous youth in South King County, Washington.">
 <meta property="og:url" content="https://www.lemanuia.org/">
-<meta property="og:image" content="https://www.lemanuia.org/share-card.png">
+<meta property="og:image" content="https://www.lemanuia.org/share-card.png?v=swimmer">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Le Manuia">
+<meta property="og:image:alt" content="Le Manuia’s gliding sea turtle and wordmark">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --lagoon:#0B5B5A;
@@ -41,8 +44,8 @@
   --cream:#F6F0E5;
   --cream-2:#EDE5D6;
 
-  --display:"Archivo",system-ui,sans-serif;
-  --body:"Newsreader",Georgia,serif;
+  --display:Baskerville,"Baskerville Old Face",Georgia,serif;
+  --body:"Atkinson Hyperlegible Next",Arial,sans-serif;
 
   --page:1120px;
   --gutter:clamp(20px,5vw,56px);
@@ -68,9 +71,8 @@ body{
 }
 h1,h2,h3{
   font-family:var(--display);
-  font-variation-settings:"wdth" 88;
-  font-weight:800;
-  line-height:1.04;
+  font-weight:600;
+  line-height:1.1;
   letter-spacing:-.012em;
   margin:0;
 }
@@ -82,11 +84,11 @@ a{color:var(--lagoon)}
 /* ---------- nav ---------- */
 header.nav{position:sticky;top:0;z-index:60;background:var(--night)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--nav-h)}
-.nav-in img{height:34px;width:auto;display:block}
+.brand-logo{width:176px;height:auto;display:block}
+.nav-in > a{flex:none}
 .nav ul{display:flex;gap:clamp(14px,2.3vw,30px);list-style:none;margin:0;padding:0}
 .nav ul a{
   position:relative;white-space:nowrap;
-  font-family:var(--display);font-variation-settings:"wdth" 92;
   color:var(--cream);text-decoration:none;font-size:.9rem;font-weight:600;
   padding-block:6px;border-bottom:2px solid transparent;
 }
@@ -96,7 +98,7 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--night)}
 .nav ul a:hover,.nav ul a:focus-visible,.nav ul a:active{border-bottom-color:var(--gold)}
 
 /* ---------- nav on phones ----------
-   Below 640px the links no longer fit beside the logo. They used to be hidden
+   On narrow screens the links no longer fit beside the logo. They used to be hidden
    there, which left a phone with no menu at all. Now they drop to a row of
    their own under the logo, and that row scrolls sideways.
 
@@ -104,7 +106,7 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--night)}
    by exactly the height of the logo row before it sticks, so what follows a
    visitor down the page is 50px of links, not 98px of header. --logo-row is
    that height; it is used twice below and both uses must agree. */
-@media (max-width:640px){
+@media (max-width:48rem){
   :root{--nav-h:50px}
   header.nav{--logo-row:48px;top:calc(var(--logo-row) * -1)}
   .nav-in{flex-wrap:wrap;gap:0}
@@ -141,7 +143,7 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--night)}
 @keyframes rail-l{to{--fade-l:40px}}
 @keyframes rail-r{from{--fade-r:40px}}
 @supports (animation-timeline:scroll()){
-  @media (max-width:640px){
+  @media (max-width:48rem){
     .nav ul{
       padding-right:var(--gutter);
       mask-image:linear-gradient(90deg,transparent,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent);
@@ -169,19 +171,18 @@ main :is(a,summary){scroll-margin-block:calc(var(--nav-h) + 12px) 12px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:var(--lagoon);color:var(--cream);overflow:hidden}
-.hero .lattice{position:absolute;inset:0;width:100%;height:100%;color:var(--cream);opacity:.13;pointer-events:none}
-.hero .laumei{
-  position:absolute;right:-9%;top:50%;transform:translateY(-50%);
-  width:min(620px,52vw);opacity:.09;pointer-events:none;
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.52fr);align-items:center;gap:clamp(36px,6vw,80px);padding-block:clamp(52px,7vw,100px)}
+.hero .laumei{width:100%;height:auto;max-width:342px;justify-self:end}
+@media (max-width:48rem){
+  .hero-in{display:block}
+  .hero .laumei{display:none}
 }
-.hero-in{position:relative;padding-block:clamp(66px,11vw,128px) clamp(56px,9vw,106px);max-width:70ch}
-.salu{font-family:var(--body);font-style:italic;font-size:clamp(1.05rem,2vw,1.28rem);color:rgba(246,240,229,.78);margin:0 0 20px}
-.hero h1{font-size:clamp(2.35rem,6.5vw,4.4rem);max-width:16ch}
+.salu{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2vw,1.5rem);color:var(--cream);margin:0 0 18px}
+.hero h1{font-size:clamp(2.35rem,4.7vw,4.1rem);max-width:22ch;text-wrap:balance}
 .hero .lede{margin-top:26px;max-width:52ch;font-size:clamp(1.03rem,1.5vw,1.17rem);color:rgba(246,240,229,.86)}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .btn{
   display:inline-block;padding:13px 26px;text-decoration:none;
-  font-family:var(--display);font-variation-settings:"wdth" 92;
   font-weight:700;font-size:.94rem;border:2px solid transparent;
   transition:background .18s,color .18s,border-color .18s;
 }
@@ -192,12 +193,11 @@ main :is(a,summary){scroll-margin-block:calc(var(--nav-h) + 12px) 12px}
 .btn-dark{background:var(--lagoon);color:var(--cream);border-color:var(--lagoon)}
 .btn-dark:hover,.btn-dark:focus-visible{background:var(--night);border-color:var(--night)}
 
-.band{display:block;width:100%;height:26px}
+.hero{border-bottom:3px solid var(--gold)}
 
 /* ---------- sections ---------- */
 section{padding-block:clamp(58px,8vw,98px)}
 .eyebrow{
-  font-family:var(--display);font-variation-settings:"wdth" 92;
   font-weight:700;font-size:.86rem;letter-spacing:.04em;
   color:var(--lagoon);margin:0 0 14px;
 }
@@ -228,7 +228,7 @@ h3{font-size:1.3rem;color:var(--lagoon)}
 .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:34px 30px;margin-top:44px}
 .fig{border-top:3px solid var(--gold);padding-top:16px}
 .fig .n{
-  font-family:var(--display);font-variation-settings:"wdth" 85;font-weight:800;
+  font-family:var(--display);font-weight:600;
   font-size:clamp(2.2rem,4.8vw,3rem);color:var(--cream);line-height:1;margin:0;
 }
 .fig .l{margin:10px 0 0;font-size:.96rem;color:rgba(246,240,229,.74);max-width:26ch}
@@ -236,7 +236,7 @@ h3{font-size:1.3rem;color:var(--lagoon)}
 /* ---------- facts ---------- */
 .facts{margin:36px 0 0;padding:0;list-style:none;border-top:1px solid rgba(11,91,90,.25)}
 .facts li{display:grid;grid-template-columns:minmax(155px,.4fr) 1fr;gap:18px;padding:15px 0;border-bottom:1px solid rgba(11,91,90,.25)}
-.facts .k{font-family:var(--display);font-variation-settings:"wdth" 92;font-weight:700;font-size:.9rem;color:var(--lagoon);padding-top:2px}
+.facts .k{font-weight:700;font-size:.9rem;color:var(--lagoon);padding-top:2px}
 .facts .v{margin:0}
 @media (max-width:620px){.facts li{grid-template-columns:1fr;gap:2px}}
 
@@ -248,7 +248,6 @@ h3{font-size:1.3rem;color:var(--lagoon)}
    buttons rather than as a link, because it behaves like a control. */
 .disclosure summary{
   display:inline-flex;align-items:center;gap:12px;
-  font-family:var(--display);font-variation-settings:"wdth" 92;
   font-weight:700;font-size:.94rem;
   color:var(--lagoon);
   border:2px solid rgba(11,91,90,.45);
@@ -283,7 +282,6 @@ h3{font-size:1.3rem;color:var(--lagoon)}
 .voice blockquote p::after{content:"\201D"}
 .voice figcaption{
   margin-top:14px;
-  font-family:var(--display);font-variation-settings:"wdth" 92;
   font-weight:700;font-size:.9rem;color:var(--lagoon);
 }
 .voice figcaption span{
@@ -320,8 +318,8 @@ h3{font-size:1.3rem;color:var(--lagoon)}
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:clamp(24px,4vw,54px);margin-top:34px}
 .contact-grid h3{font-size:1.02rem;margin-bottom:6px}
 
-footer{background:var(--night);color:rgba(246,240,229,.66);padding-block:44px;font-size:.92rem}
-footer img{height:32px;width:auto;display:block;margin-bottom:22px}
+footer{border-top:3px solid var(--gold);background:var(--night);color:rgba(246,240,229,.66);padding-block:44px;font-size:.92rem}
+footer .brand-logo{width:192px;margin-bottom:22px}
 footer a{color:var(--gold)}
 .foot-in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
 .foot-in p{margin:0;max-width:46ch}
@@ -384,33 +382,9 @@ img{max-width:100%}
 
 <a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-  <defs>
-    <pattern id="lattice" width="140" height="140" patternUnits="userSpaceOnUse">
-      <g fill="none" stroke="currentColor" stroke-width="1.1">
-        <path d="M0 70 L70 0 L140 70 L70 140 Z"/>
-        <path d="M0 0 L140 140 M140 0 L0 140"/>
-        <path d="M45 70 L70 45 L95 70 L70 95 Z"/>
-      </g>
-      <g fill="currentColor">
-        <path d="M0 0 L26 0 L0 26 Z"/><path d="M140 0 L114 0 L140 26 Z"/>
-        <path d="M0 140 L26 140 L0 114 Z"/><path d="M140 140 L114 140 L140 114 Z"/>
-        <circle cx="70" cy="70" r="5"/>
-        <circle cx="70" cy="8" r="3"/><circle cx="70" cy="132" r="3"/>
-        <circle cx="8" cy="70" r="3"/><circle cx="132" cy="70" r="3"/>
-      </g>
-    </pattern>
-    <pattern id="edge" width="60" height="26" patternUnits="userSpaceOnUse">
-      <g fill="currentColor">
-        <path d="M0 26 L15 2 L30 26 Z"/><path d="M30 26 L45 2 L60 26 Z"/>
-      </g>
-    </pattern>
-  </defs>
-</svg>
-
 <header class="nav">
   <div class="wrap nav-in">
-    <a href="#top" aria-label="Le Manuia, home"><img src="logo-cream.png" alt="Le Manuia"></a>
+    <a href="#top" aria-label="Le Manuia, home"><img class="brand-logo" src="assets/le-manuia-horizontal-cream.svg" width="176" height="42" alt=""></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#programs">Programs</a></li>
@@ -426,18 +400,18 @@ img{max-width:100%}
 <main id="main">
 
 <div class="hero">
-  <svg class="lattice" aria-hidden="true"><rect width="100%" height="100%" fill="url(#lattice)"/></svg>
-  <img class="laumei" src="symbol-lagoon.png" alt="" aria-hidden="true">
   <div class="wrap hero-in">
-    <p class="salu rise" lang="sm">Talofa lava.</p>
-    <h1 class="rise">South King County has no shortage of volleyball players. It has a shortage of open courts.</h1>
-    <p class="lede rise">Le Manuia is a Samoan-led nonprofit in Kent, Washington. We run volleyball clinics, tutoring, and <span lang="sm">Gagana Samoa</span> and <span lang="sm">Siva Samoa</span> classes for Pacific Islander and Indigenous kids, free to families and made possible by donations and volunteers.</p>
-    <div class="cta-row rise">
-      <a class="btn btn-gold" href="#support">Fund a season</a>
-      <a class="btn btn-line" href="#programs">See our programs</a>
+    <div class="hero-copy">
+      <p class="salu rise" lang="sm">Talofa lava.</p>
+      <h1 class="rise">South King County has no shortage of volleyball players. It has a shortage of open courts.</h1>
+      <p class="lede rise">Le Manuia is a Samoan-led nonprofit in Kent, Washington. We run volleyball clinics, tutoring, and <span lang="sm">Gagana Samoa</span> and <span lang="sm">Siva Samoa</span> classes for Pacific Islander and Indigenous kids, free to families and made possible by donations and volunteers.</p>
+      <div class="cta-row rise">
+        <a class="btn btn-gold" href="#support">Fund a season</a>
+        <a class="btn btn-line" href="#programs">See our programs</a>
+      </div>
     </div>
+    <img class="laumei" src="assets/le-manuia-symbol-cream.svg" width="1024" height="902" alt="" aria-hidden="true">
   </div>
-  <svg class="band" style="color:var(--gold)" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 600 26"><rect width="600" height="26" fill="url(#edge)"/></svg>
 </div>
 
 <section id="why">
@@ -630,11 +604,9 @@ img{max-width:100%}
 
 </main>
 
-<svg class="band" style="color:var(--gold)" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 600 26"><rect width="600" height="26" fill="url(#edge)"/></svg>
-
 <footer>
   <div class="wrap">
-    <img src="logo-cream.png" alt="Le Manuia">
+    <img class="brand-logo" src="assets/le-manuia-horizontal-cream.svg" width="192" height="45" alt="Le Manuia">
     <div class="foot-in">
       <p>Le Manuia is a 501(c)(3) nonprofit organization. EIN 85-3487759. Donations are tax-deductible as allowed by law.</p>
       <p>© <span id="yr">2026</span> Le Manuia · South King County, Washington</p>
