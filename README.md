@@ -19,7 +19,9 @@ will not appear on the live site until it reaches `main`.
 | `robots.txt` | Tells search engines they may index the site. |
 | `share-card.png` | The picture that shows up when someone pastes a link to the site into email, a text message, Slack or Facebook. |
 | `build-card.py` | Redraws `share-card.png`. Only needed if the logo changes — see below. |
-| `logo-cream.png`, `symbol-lagoon.png`, `favicon.png` | Images used by the site. |
+| `assets/le-manuia-*.svg` | Outlined turtle and name artwork. The header and footer use the [cream horizontal logo](assets/le-manuia-horizontal-cream.svg). Use the [Lagoon turtle](assets/le-manuia-symbol-lagoon.svg) on light backgrounds and the [cream turtle](assets/le-manuia-symbol-cream.svg) on dark backgrounds. |
+| `logo-cream.png`, `symbol-lagoon.png` | Transparent downloads retained at their original URLs for partners. |
+| `favicon.png`, `favicon.ico`, `assets/apple-touch-icon.png` | Turtle icons for browser tabs and home screens. |
 
 ## Editing the site
 
@@ -32,8 +34,8 @@ The site updates in a minute or two. Nothing else needs doing.
 ## The share picture
 
 `share-card.png` is what email, iMessage, Slack, Facebook and LinkedIn show
-when someone pastes a link to the site. It is the logo on the lagoon
-background, and it is already wired into the site.
+when someone pastes a link to the site. It shows the cream logo on Night
+Lagoon with a Sun Gold rule.
 
 You only need to touch it if the logo changes. Then, with Python and Pillow
 installed (`pip install Pillow`):
